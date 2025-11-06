@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offerwall SDK 사용 예제</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .header {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .header h1 {
+      margin: 0 0 10px 0;
+    }
+    .header p {
+      margin: 0;
+      color: #666;
+    }
+    .code-example {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .code-example pre {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎁 Offerwall SDK 사용 예제</h1>
+    <p>아래는 당신의 웹사이트에 오퍼월을 임베드하는 예제입니다.</p>
+  </div>
+
+  <div class="code-example">
+    <pre><code>&lt;!-- 1. SDK 스크립트 로드 --&gt;
+&lt;script src="https://your-domain.com/sdk/offerwall-sdk.js"&gt;&lt;/script&gt;
+
+&lt;!-- 2. 오퍼월이 표시될 컨테이너 --&gt;
+&lt;div id="offerwall-container"&gt;&lt;/div&gt;
+
+&lt;!-- 3. SDK 초기화 --&gt;
+&lt;script&gt;
+  OfferwallSDK.init({
+    apiKey: 'your-api-key-here',        // 파트너 API 키
+    containerId: 'offerwall-container', // 컨테이너 ID
+    userId: 'user-12345',               // 사용자 고유 ID
+    onOfferComplete: function(data) {   // 오퍼 완료 콜백
+      console.log('오퍼 완료!', data);
+      alert('축하합니다! ' + data.reward_points + '포인트를 받았습니다!');
+    }
+  });
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <!-- 실제 SDK 사용 -->
+  <div id="offerwall-container"></div>
+
+  <!-- SDK 로드 -->
+  <script src="./offerwall-sdk.js"></script>
+  <script>
+    // SDK 초기화
+    // 실제 사용시에는 유효한 API 키가 필요합니다
+    OfferwallSDK.init({
+      apiKey: 'pk_demo_key_12345',
+      containerId: 'offerwall-container',
+      userId: 'demo-user-' + Math.random().toString(36).substr(2, 9),
+      onOfferComplete: function(data) {
+        console.log('오퍼 완료 데이터:', data);
+        alert('🎉 축하합니다!\n' + data.reward_points + ' 포인트를 받았습니다!');
+      }
+    });
+  </script>
+</body>
+</html>
